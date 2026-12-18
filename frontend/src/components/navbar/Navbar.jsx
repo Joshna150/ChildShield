@@ -35,7 +35,7 @@ function Navbar() {
                     </div>
                     <div>
                         <span className="block text-base font-bold leading-tight text-slate-900">
-                            ChildShield AI
+                            ChildShield 
                         </span>
                         <span className="block text-[11px] font-medium text-teal-700">
                             Missing Child Alert Network

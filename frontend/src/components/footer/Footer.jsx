@@ -16,7 +16,7 @@ function Footer() {
                             </div>
                             <div>
                                 <span className="block text-base font-bold text-white">
-                                    ChildShield AI
+                                    ChildShield 
                                 </span>
                                 <span className="block text-xs text-teal-400">
                                     Missing Child Reporting &amp; Alert Network
@@ -89,7 +89,7 @@ function Footer() {
                 </div>
 
                 <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-slate-800 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center">
-                    <p>© 2026 ChildShield AI. Built for child safety &amp; rapid coordination.</p>
+                    <p>© 2026 ChildShield. Built for child safety &amp; rapid coordination.</p>
                     <div className="flex items-center gap-2">
                         <span className="h-2 w-2 rounded-full bg-teal-500" />
                         <span className="text-slate-400">Alert Network Operational</span>

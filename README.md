@@ -1,8 +1,8 @@
-# ChildShield AI — Missing Child Reporting & Alert Network
+# ChildShield — Missing Child Reporting & Alert Network
 
 **Tagline:** *Report Faster. Search Smarter. Reunite Sooner.*
 
-ChildShield AI is a full-stack missing-child reporting, case management, sighting coordination, and real-time alert platform connecting **Parents**, **Law Enforcement (Police)**, and **System Administrators** in a single role-secured web application.
+ChildShield  is a full-stack missing-child reporting, case management, sighting coordination, and real-time alert platform connecting **Parents**, **Law Enforcement (Police)**, and **System Administrators** in a single role-secured web application.
 
 ---
 

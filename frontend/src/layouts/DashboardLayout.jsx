@@ -144,7 +144,7 @@ function DashboardLayout({ title, subtitle, actions, children }) {
                     </div>
                     <div>
                         <Link to="/" className="text-sm font-bold tracking-tight text-white">
-                            ChildShield AI
+                            ChildShield 
                         </Link>
                         <p className="text-[11px] text-slate-400">Safety Portal</p>
                     </div>
@@ -180,7 +180,7 @@ function DashboardLayout({ title, subtitle, actions, children }) {
                     />
                     <aside className="relative z-10 flex w-72 flex-col bg-slate-900 text-white">
                         <div className="flex h-16 items-center justify-between border-b border-slate-800 px-5">
-                            <span className="font-bold">ChildShield AI</span>
+                            <span className="font-bold">ChildShield </span>
                             <button
                                 type="button"
                                 onClick={() => setSidebarOpen(false)}
