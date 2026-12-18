@@ -22,7 +22,9 @@ Traditional missing-child reporting often relies on fragmented channels—delaye
 ---
 
 🛠️ Tech Stack
--Frontend
+
+Frontend
+
 - React 19
 - Vite
 - Tailwind CSS v4
@@ -30,7 +32,9 @@ Traditional missing-child reporting often relies on fragmented channels—delaye
 - Axios
 - Lucide React
 - Socket.IO Client
--Backend
+  
+Backend
+
 - Node.js
 - Express 5
 - JWT Authentication
@@ -38,11 +42,15 @@ Traditional missing-child reporting often relies on fragmented channels—delaye
 - Helmet
 - Express Rate Limit
 - Socket.IO
--Database
+  
+Database
+
 - PostgreSQL
 - Node.js pg Connection Pool
 - SQL Transactions and Constraints
--Media Storage
+  
+Media Storage
+
 - Cloudinary
 - Multer
 - Multer Storage Cloudinary
