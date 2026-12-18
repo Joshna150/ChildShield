@@ -1,4 +1,4 @@
-# ChildShield — Missing Child Reporting & Alert Network
+
 
 **Tagline:** *Report Faster. Search Smarter. Reunite Sooner.*
 
@@ -23,7 +23,7 @@ Traditional missing-child reporting often relies on fragmented channels—delaye
 
 🛠️ Tech Stack
 
-Frontend
+ Frontend
 
 - React 19
 - Vite
