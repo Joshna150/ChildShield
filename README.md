@@ -6,20 +6,6 @@ ChildShield  is a full-stack missing-child reporting, case management, sighting 
 
 ---
 
-## Table of Contents
-
-1. [Problem Statement & Objectives](#problem-statement--objectives)
-2. [Technology Stack](#technology-stack)
-3. [System Architecture](#system-architecture)
-4. [Folder Structure](#folder-structure)
-5. [Database Overview](#database-overview)
-6. [API Documentation](#api-documentation)
-7. [Installation & Setup](#installation--setup)
-8. [Environment Variables](#environment-variables)
-9. [Running the Application](#running-the-application)
-10. [Testing](#testing)
-
----
 
 ## Problem Statement & Objectives
 
