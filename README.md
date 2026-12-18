@@ -21,14 +21,31 @@ Traditional missing-child reporting often relies on fragmented channels—delaye
 
 ---
 
-## Technology Stack
-
-| Layer | Technologies |
-| --- | --- |
-| **Frontend** | React 19, Vite, Tailwind CSS v4, React Router DOM, Axios, Lucide React, Socket.IO Client |
-| **Backend** | Node.js, Express 5, JSON Web Tokens (JWT), bcrypt, Helmet, Express Rate Limit, Socket.IO |
-| **Database** | PostgreSQL (`pg` connection pool with transactions and constraints) |
-| **Media Storage** | Cloudinary + Multer (`multer-storage-cloudinary`) |
+🛠️ Tech Stack
+Frontend
+- React 19
+- Vite
+- Tailwind CSS v4
+- React Router DOM
+- Axios
+- Lucide React
+- Socket.IO Client
+Backend
+- Node.js
+- Express 5
+- JWT Authentication
+- bcrypt
+- Helmet
+- Express Rate Limit
+- Socket.IO
+Database
+- PostgreSQL
+- Node.js pg Connection Pool
+- SQL Transactions and Constraints
+Media Storage
+- Cloudinary
+- Multer
+- Multer Storage Cloudinary
 
 ---
 
