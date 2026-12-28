@@ -522,6 +522,7 @@ const getRemovalRequests = async (req, res, next) => {
     }
 };
 
+
 const reviewRemovalRequest = async (req, res, next) => {
     try {
         const requestId = parsePositiveInt(req.params.requestId);
@@ -530,10 +531,7 @@ const reviewRemovalRequest = async (req, res, next) => {
             throw new AppError("Invalid removal request ID", 400);
         }
 
-
-
-        const { status, review_notes } = req.body ||{};
-       
+        const { status, review_notes } = req.body || {};
 
         if (!["approved", "rejected"].includes(status)) {
             throw new AppError(
@@ -573,6 +571,37 @@ const reviewRemovalRequest = async (req, res, next) => {
                 "Removal request not found or already reviewed",
                 404
             );
+        }
+
+        // Notify the parent about the decision
+        const notification = await createNotification(
+            result.parentId,
+            result.request.report_id,
+            status === "approved"
+                ? "Removal Request Approved"
+                : "Removal Request Rejected",
+            status === "approved"
+                ? `Your request has been approved. The report for ${result.childName} has been marked as found.`
+                : `Your removal request for ${result.childName} was rejected. Review notes: ${reviewNotes}`,
+            "removal_request"
+        );
+
+        emitToUser(
+            result.parentId,
+            "notification:new",
+            notification
+        );
+
+        // Notify connected dashboards about the report update
+        if (result.report) {
+            emitToUser(
+                result.parentId,
+                "report:updated",
+                result.report
+            );
+
+            emitToRole("police", "report:updated", result.report);
+            emitToRole("admin", "report:updated", result.report);
         }
 
         res.status(200).json({

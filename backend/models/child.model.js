@@ -473,33 +473,126 @@ const getPendingRemovalRequests = async () => {
     return result.rows;
 };
 
+
 const reviewReportRemovalRequest = async (
     requestId,
     reviewerId,
     status,
     reviewNotes
 ) => {
-    const query = `
-        UPDATE report_removal_requests
-        SET
-            status = $1,
-            reviewed_by = $2,
-            review_notes = $3,
-            reviewed_at = CURRENT_TIMESTAMP
-        WHERE id = $4
-          AND status = 'pending'
-        RETURNING *;
-    `;
+    const client = await pool.connect();
 
-    const result = await pool.query(query, [
-        status,
-        reviewerId,
-        reviewNotes,
-        requestId
-    ]);
+    try {
+        await client.query("BEGIN");
 
-    return result.rows[0] || null;
+        // 1. Lock and retrieve the pending request and its report
+        const requestResult = await client.query(
+            `
+            SELECT
+                rr.*,
+                mc.child_name,
+                mc.status AS report_status,
+                mc.reported_by
+            FROM report_removal_requests rr
+            JOIN missing_children mc
+                ON rr.report_id = mc.id
+            WHERE rr.id = $1
+              AND rr.status = 'pending'
+            FOR UPDATE OF rr, mc;
+            `,
+            [requestId]
+        );
+
+        if (requestResult.rows.length === 0) {
+            await client.query("ROLLBACK");
+            return null;
+        }
+
+        const existingRequest = requestResult.rows[0];
+
+        // 2. Approve: update the original report to found
+        let updatedReport = null;
+
+        if (status === "approved") {
+            const oldStatus = existingRequest.report_status;
+
+            if (oldStatus !== "found") {
+                const reportResult = await client.query(
+                    `
+                    UPDATE missing_children
+                    SET
+                        status = 'found',
+                        updated_at = CURRENT_TIMESTAMP
+                    WHERE id = $1
+                    RETURNING *;
+                    `,
+                    [existingRequest.report_id]
+                );
+
+                updatedReport = reportResult.rows[0];
+
+                // 3. Preserve the status change in history
+                await client.query(
+                    `
+                    INSERT INTO child_status_history (
+                        child_report_id,
+                        changed_by,
+                        old_status,
+                        new_status,
+                        notes
+                    )
+                    VALUES ($1, $2, $3, $4, $5);
+                    `,
+                    [
+                        existingRequest.report_id,
+                        reviewerId,
+                        oldStatus,
+                        "found",
+                        `Report marked as found after approving removal request #${requestId}`
+                    ]
+                );
+            } else {
+                const reportResult = await client.query(
+                    `SELECT * FROM missing_children WHERE id = $1`,
+                    [existingRequest.report_id]
+                );
+
+                updatedReport = reportResult.rows[0];
+            }
+        }
+
+        // 4. Update the removal request
+        const updateRequestResult = await client.query(
+            `
+            UPDATE report_removal_requests
+            SET
+                status = $1,
+                reviewed_by = $2,
+                review_notes = $3,
+                reviewed_at = CURRENT_TIMESTAMP
+            WHERE id = $4
+            RETURNING *;
+            `,
+            [status, reviewerId, reviewNotes, requestId]
+        );
+
+        await client.query("COMMIT");
+
+        return {
+            request: updateRequestResult.rows[0],
+            report: updatedReport,
+            parentId: existingRequest.requested_by,
+            childName: existingRequest.child_name
+        };
+
+    } catch (error) {
+        await client.query("ROLLBACK");
+        throw error;
+    } finally {
+        client.release();
+    }
 };
+
 
 module.exports = {
     buildChildFilterConditions,
