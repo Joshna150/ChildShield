@@ -44,7 +44,7 @@ function RemovalRequests() {
 
             const response = await getPendingRemovalRequests();
 
-            setRequests(response.requests || []);
+            setRequests(response.data || []);
         } catch (err) {
             setError(
                 err.response?.data?.message ||
