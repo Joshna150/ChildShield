@@ -44,7 +44,13 @@ import {
 function ParentReportDetails() {
     const { id } = useParams();
 
+   
     const [report, setReport] = useState(null);
+
+
+     const isCompleted =
+    report?.status === "found" || report?.status === "closed";
+
     const [history, setHistory] = useState([]);
     const [sightings, setSightings] = useState([]);
 
@@ -269,7 +275,7 @@ function ParentReportDetails() {
                                                 Edit Case
                                             </Link>
 
-                                            {!removalRequest && (
+                                            {!removalRequest &&  !isCompleted &&(
                                                 <button
                                                     type="button"
                                                     onClick={() => {
@@ -287,7 +293,7 @@ function ParentReportDetails() {
                                         </div>
 
                                         {/* Removal Request Form */}
-                                        {showRemovalForm && !removalRequest && (
+                                        {showRemovalForm && !removalRequest && !isCompleted && (
                                             <div className="mt-5 rounded-xl border border-red-200 bg-red-50 p-4">
 
                                                 <div className="flex items-center gap-2 text-red-700">
