@@ -405,15 +405,16 @@ const updateParentChildReport = async (id, parentId, fields) => {
     return result.rows[0] || null;
 };
 
+
 const createReportRemovalRequest = async (reportId, parentId, reason) => {
     const client = await pool.connect();
 
     try {
         await client.query("BEGIN");
 
-        // Check whether this report belongs to the logged-in parent
+        // 1. Verify ownership and lock the report
         const reportResult = await client.query(
-            `SELECT id
+            `SELECT id, status
              FROM missing_children
              WHERE id = $1 AND reported_by = $2
              FOR UPDATE`,
@@ -425,7 +426,19 @@ const createReportRemovalRequest = async (reportId, parentId, reason) => {
             return { notFound: true };
         }
 
-        // Create the removal request
+        const report = reportResult.rows[0];
+
+        // 2. Prevent requests for completed cases
+        if (["found", "closed"].includes(report.status)) {
+            await client.query("ROLLBACK");
+
+            return {
+                notEligible: true,
+                reportStatus: report.status
+            };
+        }
+
+        // 3. Insert the removal request
         const requestResult = await client.query(
             `INSERT INTO report_removal_requests
                 (report_id, requested_by, reason)
@@ -443,7 +456,6 @@ const createReportRemovalRequest = async (reportId, parentId, reason) => {
     } catch (error) {
         await client.query("ROLLBACK");
 
-        // A pending request already exists for this report
         if (error.code === "23505") {
             return { alreadyPending: true };
         }
@@ -454,6 +466,7 @@ const createReportRemovalRequest = async (reportId, parentId, reason) => {
         client.release();
     }
 };
+
 
 const getPendingRemovalRequests = async () => {
     const query = `

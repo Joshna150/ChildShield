@@ -483,6 +483,7 @@ const createParentRemovalRequest = async (req, res, next) => {
             reason
         );
 
+        // Check whether the report exists and belongs to this parent
         if (result.notFound) {
             throw new AppError(
                 "Report not found or you are not authorized to request its removal",
@@ -490,6 +491,15 @@ const createParentRemovalRequest = async (req, res, next) => {
             );
         }
 
+        // Prevent requests for reports already found or closed
+        if (result.notEligible) {
+            throw new AppError(
+                `A removal request cannot be submitted because this report is already ${result.reportStatus}.`,
+                409
+            );
+        }
+
+        // Check for an existing pending request
         if (result.alreadyPending) {
             throw new AppError(
                 "A removal request is already pending for this report",
@@ -497,6 +507,7 @@ const createParentRemovalRequest = async (req, res, next) => {
             );
         }
 
+        // Send success response
         res.status(201).json({
             success: true,
             message: "Removal request submitted successfully",
